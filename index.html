@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21170f">
+  <title>Abalone — Wooden Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">⬡ ABALONE <span>WOODEN EDITION</span></div>
+  </header>
+
+  <main>
+    <section id="menuScreen" class="menu">
+      <p class="eyebrow">THE CLASSIC MARBLE STRATEGY GAME</p>
+      <h1>Think ahead.<br><em>Push forward.</em></h1>
+      <p class="intro">A timeless battle of strategy, patience and clever moves.</p>
+
+      <div class="mode-panel">
+        <h2>Choose your game</h2>
+
+        <button class="mode-card" onclick="startGame('local')">
+          <span>♟♟</span>
+          <div>
+            <b>Player vs Player</b>
+            <small>Two players · One device</small>
+          </div>
+          <strong>→</strong>
+        </button>
+
+        <button class="mode-card" onclick="startGame('ai')">
+          <span>✦</span>
+          <div>
+            <b>Player vs Computer</b>
+            <small>Challenge the computer</small>
+          </div>
+          <strong>→</strong>
+        </button>
+
+        <div class="difficulty">
+          <label for="difficulty">COMPUTER DIFFICULTY</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">WOODEN EDITION</p>
+          <h2>Abalone</h2>
+        </div>
+        <button onclick="backToMenu()" class="back-button">← Menu</button>
+      </div>
+
+      <div class="game-layout">
+        <div class="board-panel">
+          <div class="turn-bar">
+            <span id="turnLabel">WHITE TO MOVE</span>
+            <span id="turnName">White</span>
+          </div>
+
+          <div class="board-wrap">
+            <svg id="board" viewBox="0 0 620 560"></svg>
+          </div>
+
+          <p class="help">
+            Select 1–3 connected marbles, then select a highlighted destination.
+          </p>
+        </div>
+
+        <aside class="sidebar">
+          <div class="panel">
+            <h3>CAPTURED MARBLES</h3>
+
+            <div class="score-row">
+              <span>⚪ White</span>
+              <strong id="whiteCount">0</strong>
+            </div>
+
+            <div class="score-row">
+              <span>⚫ Black</span>
+              <strong id="blackCount">0</strong>
+            </div>
+
+            <small>First to capture 6 wins!</small>
+          </div>
+
+          <div class="panel">
+            <h3>GAME STATUS</h3>
+            <h2 id="statusTitle">Your turn</h2>
+            <p id="statusText">Select a marble to begin.</p>
+          </div>
+
+          <div class="panel">
+            <h3>CONTROLS</h3>
+            <button class="control" onclick="clearSelection()">Clear selection</button>
+            <button class="control" onclick="restartGame()">↻ Restart game</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="trophy">✦</div>
+      <p class="eyebrow">MATCH COMPLETE</p>
+      <h2 id="resultTitle">White wins!</h2>
+      <p id="resultText">Congratulations!</p>
+      <button class="primary-button" onclick="restartGame()">Play again</button>
+      <button class="back-button" onclick="backToMenu()">Main menu</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
